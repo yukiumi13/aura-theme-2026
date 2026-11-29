@@ -1,37 +1,39 @@
 # Aura Modern for Oh My Pi
 
-The [plugin](../packages/oh-my-pi) compiles all nine appearances from the same named roles as Aura Modern 1.0.0. The port targets the standalone Oh My Pi 19.0.1 TUI. Build it from the repository root with `yarn build only oh-my-pi`. See the [native visual review](reviews/2026-11-20-oh-my-pi.md) for screenshots.
+The [plugin](../packages/oh-my-pi) compiles all nine appearances from the same named roles as Aura Modern 1.0.0 and targets Oh My Pi 19.1.0. Build it from the repository root with `yarn build only oh-my-pi`. See the [redesign visual review](reviews/2026-11-28-oh-my-pi-redesign.md) and the [initial port review](reviews/2026-11-20-oh-my-pi.md) for local OMP captures.
 
-## Surfaces
+## Differentiating transcript elements
 
-Aqua Lime Light uses a white terminal canvas, near-white tool surfaces and a soft gray input. In a regular terminal the emulator owns the unpainted canvas. Set its background to white or use the matching Aura terminal preset. Theme-aware hosts can read the exported terminal background, foreground, chrome, widget and 16 ANSI slots directly.
+Oh My Pi renders many distinct block types in one vertical stream: user prompts, assistant prose, thinking blocks, shell (`bash`) runs, file mutations (`edit`, `write`), file inspection (`read`, `grep`, `glob`), custom/hook callouts, and composer/status chrome. The redesigned port separates them across five orthogonal channels without departing from each family's accepted Aura palette:
 
-| Role | Aqua Lime Light | OMP behavior |
-| --- | --- | --- |
-| Terminal canvas | `#FFFFFF` | Background underneath the transcript |
-| Tool and status surfaces | `#FBFBFB` | Neutral backgrounds in renderers that use them |
-| User input | `#F4F4F4` | User messages and composer shapes that request a filled surface |
-| Selection | `#E9F3F4` | List widgets that paint a selection background |
-| Transcript and tool output | `#4A5861` | Main reading text, including substantive command output |
-| Secondary text | `#6B7D86` | Metadata and thinking text |
-| Active labels and Bash frame | `#39749D` | Small labels and running/pending native frames share the foreground accent |
-| Focus detail | `#12DADD` | Widgets using the independent accent border |
-| Diff ink | `#006B4D` / `#B93844` | Added and removed lines on a neutral background |
+1. **Five-tier surfaces** (all 6 core backgrounds are pairwise distinct on every appearance):
+   - **Terminal canvas** (`terminal.background`): pure family reading paper (`#FFFFFF` for Aqua Lime Light, `#09080D` for Aura/Aqua/Lime Dark, `#1F1F1F` for Azure Dark). Holds assistant prose, italic thinking, inline `grep`/`glob`, and transparent `bash` frames (`applyBg: false`).
+   - **User prompts** (`userMessageBg`): grounded neutral band (`#F4F4F4` on Aqua Lime Light, `#1B1A20` on Aura/Aqua/Lime Dark, `#2F2F2F` on Azure Dark) paired with strong ink (`userMessageText`).
+   - **Settled file cards** (`toolSuccessBg`): airy family-tinted surface (`#F3F7F9` on Aqua Lime Light, `#0A181D` on Aqua Dark, `#14101F` on Aura Dark) painted on `edit`, `write`, and `read` so file artifacts immediately separate from unfilled `bash` frames and neutral user bands.
+   - **Live running wash** (`toolPendingBg`): subtly brighter family tint while streaming/executing that settles cleanly onto `toolSuccessBg` on completion.
+   - **Error blush** (`toolErrorBg`) and **companion callout** (`customMessageBg`): rose blush for failures (`#F9EEEF` / `#261318`) and a secondary family tint (orchid on Aqua/Lime/Azure, mint on Aura) for hook/custom messages.
+2. **Four-weight borders**: `borderMuted` softly frames filled `edit`/`write`/custom cards; `border` draws structural dividers; `dim` gives settled `bash` and `read` cards a crisper technical frame; `borderAccent` marks active focus/composer rails; `mdCodeBlockBorder` remains legible on both light and dark canvases.
+3. **Five-voice ink ladder**: `userMessageText` (strongest) → `assistantMessageText` (primary reading) → `toolOutput` (slightly quieter technical stdout) → `toolDiffContext` (muted so `toolDiffAdded`/`toolDiffRemoved` pop) → `thinkingText` (softest italic reasoning).
+4. **Role-separated labels**: `accent` marks mutation headers (`Edit`, `Write`) and paths; neutral `toolTitle` marks read-only inspection (`Read`, `Grep`, `Glob`) and Bash `Output` dividers; secondary `customMessageLabel` marks hook/custom cards, `/btw` mode, and subagent counts.
+5. **Opt-in structured presenter** (`presenter.js`): registered via `pi.registerTranscriptPresenter` and active only when the user enables `extensionRenderers.transcriptPresenters`. Gives settled `SHELL`, `EDIT`, `WRITE`, `READ`, `GREP`/`GLOB`/`FIND`, `AGENT`, and custom/user-shell blocks distinct semantic badges and compact previews using exclusively active theme tokens, while keeping live streaming calls and errors in full cards (`Ctrl+O` expands any row).
 
-The templates expose 70 named TUI colors, all three HTML export surfaces and the complete terminal palette for each appearance. Translucent selection and error roles are composited against the family canvas because OMP requires opaque terminal colors. OMP allocates six optional subagent colors dynamically to distinguish simultaneous agents. The host also selects which Markdown styles use ANSI slots when Colorful Markdown is enabled.
-
-## Bash and the composer
-
-OMP separately renders the command transcript and the editable composer. Bash draws a segmented frame with the shared accent while running, the dim foreground when settled, and warning or error ink for those outcomes. The result renderer leaves the card interior on the terminal canvas. Other tools, including Edit, paint their own card backgrounds. A filled composer draws the input surface; the default status-band composer mainly emphasizes the status row.
-
-Shell Visualization adds execution markers and variable annotations and draws inactive or skipped segments faintly. A lower-density setup can use `omp config set display.shellVisualization false`. Turning it off displays the original shell command with its output and keeps the native frame. An extension can opt into OMP's transcript presenter API for collapsible summaries if row layout needs to change. This package uses the stock transcript layout.
-
-[OMP theme contract](https://github.com/can1357/oh-my-pi/blob/v19.0.1/docs/theme.md) · [Bash cards](https://github.com/can1357/oh-my-pi/blob/v19.0.1/packages/tui/src/tools/bash.ts) · [Trace emphasis](https://github.com/can1357/oh-my-pi/blob/v19.0.1/packages/tui/src/tools/shell-viz-render.ts) · [Transcript presenters](https://github.com/can1357/oh-my-pi/blob/v19.0.1/docs/extensions.md#transcript-presenter)
+| Role | Aqua Lime Light | Aqua Dark | OMP behavior |
+| --- | --- | --- | --- |
+| Terminal canvas | `#FFFFFF` | `#09080D` | Assistant prose, thinking, transparent `bash`, `grep`/`glob` |
+| User prompt | `#F4F4F4` | `#1B1A20` | User message band and filled composer (`userMessageText` strong) |
+| Settled file card | `#F3F7F9` | `#0A181D` | Completed `edit`, `write`, and `read` cards (`borderMuted` frame) |
+| Running tool wash | `#E5FBFB` | `#0A2429` | Streaming/in-progress tool cards (`accent` frame) |
+| Error tool wash | `#F9EEEF` | `#261318` | Failed tool cards (`error` frame) |
+| Custom / hook card | `#F7F5FA` | `#1B1529` | Framed system/hook messages (`customMessageLabel` orchid/lavender) |
+| Status bar | `#FBFBFB` | `#0E0C14` | Bottom status line chrome |
+| List selection | `#E9F3F4` | `#13282D` | Selected menu and list rows |
+| Focus rail | `#12DADD` | `#12DADD` | Active composer rail/caps (`borderAccent`) |
+| Diff ink | `#006B4D` / `#B93844` | `#61FFCA` / `#FF6767` | Added / removed lines over `toolSuccessBg` with muted context |
 
 ## Packaging
 
-OMP discovers custom theme JSON files in the active profile. Its startup extension registers managed theme copies there. An exclusive first copy and per-file checksums protect existing custom files and symbolic links. The package has no install scripts or npm dependencies.
+OMP discovers custom theme JSON files in the active profile. Its startup extension (`extension.js`) syncs managed theme copies via `sync.js` (protecting existing custom files and symlinks with SHA-256 receipts) and registers the opt-in `auraTranscriptPresenter`. The package has no install scripts or npm dependencies.
 
-The GitHub tag `omp-v1.0.0` has the generated plugin as its repository root, as required by the OMP Git installer. Its commit has the corresponding full source commit as its parent. The release archive contains the same plugin files.
+The GitHub tag `omp-v1.1.0` has the generated plugin as its repository root, as required by the OMP Git installer. Its commit has the corresponding full source commit on `main` as its parent, and the release tarball `omp-aura-modern-1.1.0.tgz` contains the same plugin files.
 
-[Upstream plugin installer](https://github.com/can1357/oh-my-pi/blob/v19.0.1/docs/plugin-manager-installer-plumbing.md)
+[OMP theme contract](https://github.com/can1357/oh-my-pi/blob/v19.1.0/docs/theme.md) · [Transcript presenters](https://github.com/can1357/oh-my-pi/blob/v19.1.0/docs/extensions.md#transcript-presenter)
