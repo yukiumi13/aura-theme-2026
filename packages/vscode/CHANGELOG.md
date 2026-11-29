@@ -1,5 +1,11 @@
 # Aura Modern Changelog
 
+## 1.0.1 (November 29, 2026)
+
+- Aqua Light and Lime Light use a neutral near-white editor and terminal (`#FBFBFB`). Lime keeps mint and green-cyan for selections and controls.
+- All five light themes have family-specific green, yellow and cyan ANSI text colors. Aqua Lime Light retains its pure white canvas and white active tab.
+- [Compare the five light themes in Kitty](https://github.com/yukiumi13/aura-theme-2026/blob/v1.0.1/docs/reviews/2026-11-29-kitty-light/kitty-light-before-after.png).
+
 ## 1.0.0 (November 19, 2026)
 
 - Aqua Lime Light now uses white for the editor, terminal and active tab. A single near-white gray frames the Explorer, title bar and inactive tabs.

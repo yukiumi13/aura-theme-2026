@@ -40,7 +40,7 @@ Reload Ghostty's configuration. Colors explicitly set in your own config take pr
 | Aura Azure Light | `aura-azure-light.conf` |
 | Aura Azure Dark | `aura-azure-dark.conf` |
 
-Aura pairs violet and mint. Aqua uses cool white or violet-black surfaces with cyan interaction accents. Lime combines mint interactions and green-tinted selections, with a green-white light background. Azure uses Microsoft Fluent blues and neutral surfaces.
+Aura pairs violet and mint. Aqua uses neutral near-white or violet-black reading surfaces with cyan interaction accents. Lime combines mint interactions and green-tinted selections, with a neutral near-white light background. Azure uses Microsoft Fluent blues and neutral surfaces.
 
 **Aqua Lime Light has the same terminal colors as Aqua Light.** Its extra summer colors belong to editor syntax roles. Both names are provided for a consistent lineup; terminal output and selections deliberately stay in sync. Programs that emit their own truecolor sequences, including many editor and prompt themes, control those colors themselves.
 

@@ -17,7 +17,7 @@ export async function GhosttyPort(Aura: AuraAPI) {
   }
 
   // Optional Herdr surface corrections; its text and status colors continue
-  // to inherit the host ANSI palette. Aqua Lime shares Aqua's terminal roles.
+  // to inherit the host ANSI palette. Aqua Lime uses Aqua's Herdr companion.
   for (const family of [...new Set(themes.map((theme) => theme.family))]) {
     const light = themes.find(
       (theme) => theme.family === family && theme.appearance === 'light'

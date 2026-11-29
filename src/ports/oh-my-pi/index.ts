@@ -55,7 +55,7 @@ export async function OhMyPiPort(Aura: AuraAPI) {
       ? mix(
           toolTintSource,
           bg,
-          bg === '#FFFFFF' ? '11' : family === 'lime' ? '0F' : '0E'
+          bg === '#FFFFFF' ? '11' : family === 'lime' ? '0D' : '0E'
         )
       : auraDarkCanvas
       ? mix(toolTintSource, bg, family === 'aura' ? '13' : '14')

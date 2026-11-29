@@ -1,6 +1,6 @@
 # Aura Modern for Oh My Pi
 
-The [plugin](../packages/oh-my-pi) compiles all nine appearances from the same named roles as Aura Modern 1.0.0 and targets Oh My Pi 19.1.0. Build it from the repository root with `yarn build only oh-my-pi`. See the [redesign visual review](reviews/2026-11-28-oh-my-pi-redesign.md) and the [initial port review](reviews/2026-11-20-oh-my-pi.md) for local OMP captures.
+The [plugin](../packages/oh-my-pi) compiles all nine appearances from the same named roles as Aura Modern 1.0.1 and targets Oh My Pi 19.1.0. Build it from the repository root with `yarn build only oh-my-pi`. See the [redesign visual review](reviews/2026-11-28-oh-my-pi-redesign.md) and the [initial port review](reviews/2026-11-20-oh-my-pi.md) for local OMP captures.
 
 ## Differentiating transcript elements
 
@@ -34,6 +34,6 @@ Oh My Pi renders many distinct block types in one vertical stream: user prompts,
 
 OMP discovers custom theme JSON files in the active profile. Its startup extension (`extension.js`) syncs managed theme copies via `sync.js` (protecting existing custom files and symlinks with SHA-256 receipts) and registers the opt-in `auraTranscriptPresenter`. The package has no install scripts or npm dependencies.
 
-The GitHub tag `omp-v1.1.0` has the generated plugin as its repository root, as required by the OMP Git installer. Its commit has the corresponding full source commit on `main` as its parent, and the release tarball `omp-aura-modern-1.1.0.tgz` contains the same plugin files.
+The GitHub tag `omp-v1.1.1` has the generated plugin as its repository root, as required by the OMP Git installer. Its commit has the corresponding full source commit on `main` as its parent, and the release tarball `omp-aura-modern-1.1.1.tgz` contains the same plugin files.
 
 [OMP theme contract](https://github.com/can1357/oh-my-pi/blob/v19.1.0/docs/theme.md) · [Transcript presenters](https://github.com/can1357/oh-my-pi/blob/v19.1.0/docs/extensions.md#transcript-presenter)

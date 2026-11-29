@@ -1,4 +1,5 @@
-import { auraAquaLightBase } from './aqua'
+import { auraAquaLightBase, auraAquaLightSemantic } from './aqua'
+import { composite, withAlpha } from '../roles/utils'
 
 // Accepted Aqua Sample C: 2/3 OKLab interpolation from the published syntax
 // toward the supplied summer reference. These are adapted text colors, not
@@ -8,6 +9,18 @@ export const aquaLimeLightSyntaxSource = {
   mint: '#47C491',
   lime: '#A9CD6E',
   yellow: '#DCB547',
+}
+
+// The terminal weights sit between the established daylight inks and syntax.
+const { brand, status } = auraAquaLightSemantic
+const summer = aquaLimeLightSyntaxSource
+export const aquaLimeTerminalInks = {
+  green: composite(withAlpha(summer.mint, '80'), brand.mintText),
+  brightGreen: composite(withAlpha(summer.lime, '99'), brand.lime),
+  yellow: composite(withAlpha(summer.yellow, '80'), status.warning),
+  brightYellow: composite(withAlpha(summer.yellow, '99'), status.warning),
+  cyan: composite(withAlpha(summer.aqua, '80'), brand.teal),
+  brightCyan: composite(withAlpha(summer.aqua, '99'), brand.teal),
 }
 
 // One quiet frame surrounds the white editor, including the empty secondary sidebar.

@@ -32,8 +32,8 @@ individual diffs, or test results. Follow `docs/THEME_REVIEW.md`.
   actual regional pairing: cyan or mint fills with white inner edges, neutral
   cards, and small isolated lemon highlights; do not infer a universal yellow
   border from the palette alone.
-  Its reading surfaces stay cold white or Aura Dark. Lime is a separate pair
-  with green-white light surfaces and mint/green-cyan/citrus interactions;
+  Its reading surfaces stay neutral near-white or Aura Dark. Lime is a separate pair
+  with a neutral near-white light canvas and mint/green-cyan/citrus interactions;
   its dark reading foundation stays Aura Dark.
 - Review normal, hover without selection, selected, focus, unfocused, disabled,
   notification, remote, search, and layered diff states. Check TS/TSX, CSS,

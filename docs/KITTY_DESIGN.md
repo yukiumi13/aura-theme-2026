@@ -4,7 +4,7 @@
 
 Kitty is a maintained port in `src/ports/kitty`, compiled to `packages/kitty` by `yarn build only kitty` or the full build. The old upstream Soft Dark/iTerm conversion stays archived in `legacy/ports/kitty` and `legacy/packages/kitty`. Active builds and release bundles never include it.
 
-The nine themes come from `src/ports/shared/modern-themes.ts`, also used by VS Code and Ghostty. Kitty uses Aqua's ANSI palette for Aqua Lime Light on a white terminal with neutral gray chrome.
+The nine themes come from `src/ports/shared/modern-themes.ts`, also used by VS Code and Ghostty. Aqua Lime Light has a white terminal canvas and near-white chrome. Its green, yellow and cyan ANSI inks blend the family’s summer syntax hues with the darker terminal inks used for long lines.
 
 ```text
 source palettes + semantic roles

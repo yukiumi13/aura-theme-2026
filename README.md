@@ -7,7 +7,7 @@ Nine themes for Visual Studio Code, with four dark/light pairs and an Aqua synta
 - **Aura** — purple and mint, with soft syntax colors.
 - **Aqua** — cyan interactions, mint badges, and small citrus accents.
 - **Aqua Lime Light** — a white editor and terminal, near-white sidebars, and bright summer syntax.
-- **Lime** — mint and green-cyan, a touch of lemon, and pale green-white light surfaces.
+- **Lime** — mint and green-cyan, a touch of lemon, and a neutral near-white light canvas.
 - **Azure** — Microsoft Fluent blues on neutral surfaces.
 
 An independent fork of [Aura by Dalton Menezes](https://github.com/daltonmenezes/aura-theme), maintained by [yukiumi13](https://github.com/yukiumi13). The original project's MIT license is preserved.
@@ -20,9 +20,11 @@ To follow your system appearance, enable **Window: Auto Detect Color Scheme** an
 
 All nine themes work without additional extensions. Aqua Light and Aqua Lime Light also offer [optional button, badge and focus effects](#optional-aqua-effects).
 
-Install [Aura Modern for Oh My Pi](packages/oh-my-pi) with `omp install github:yukiumi13/aura-theme-2026#omp-v1.0.0`. It includes all nine appearances and uses OMP’s native theme selector.
+Install [Aura Modern for Oh My Pi](packages/oh-my-pi) with `omp install github:yukiumi13/aura-theme-2026#omp-v1.1.1`. It includes all nine appearances and uses OMP’s native theme selector.
 
 ## Previews
+
+[Compare the five light terminal themes in Kitty](docs/reviews/2026-11-29-kitty-light/kitty-light-before-after.png).
 
 See the [VS Code theme gallery](packages/vscode/README.md#previews). The screenshots use a fictional sample workspace, with no personal files or account details.
 

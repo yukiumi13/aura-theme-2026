@@ -26,8 +26,8 @@ gradient is translated into neighboring controls and hover states.
 
 ## Two appearances
 
-**Light** preserves the first summer prototype: green-white editor `#FBFDFB`,
-slightly deeper chrome `#F5F9F3`, pale green selections, and white floating
+**Light** uses a neutral canvas `#FBFBFB` for the editor and terminal,
+slightly deeper chrome `#F6F6F6`, pale green selections, and white floating
 widgets. White labels on cyan/mint controls keep Aqua Light's deliberately soft
 treatment. Keyboard focus uses deeper teal so it remains visible on pale areas.
 
@@ -45,7 +45,7 @@ does not replace the diagnostic palette or tint the code yellow.
 
 ## Relationship to Aqua
 
-Aqua keeps its original cold-white or Aura Dark surfaces, cyan actions,
+Aqua uses neutral near-white or Aura Dark reading surfaces, cyan actions,
 and syntax. Mint badges and fine citrus edges decorate this foundation.
 Lime has its own palette inputs, names, selections, and navigation treatment.
 The two pairs share the role builder and VS Code template to keep language

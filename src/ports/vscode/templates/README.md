@@ -50,7 +50,7 @@ The editor, active tab and terminal share a white canvas. The file tree, title b
 
 ### Lime
 
-Cyan and mint with a touch of lemon. Lime Light has a pale green-white workspace; Lime Dark keeps Aura's violet-black background.
+Cyan and mint with a touch of lemon. Lime Light has a neutral near-white workspace with pale green selections; Lime Dark keeps Aura's violet-black background.
 
 #### Aura Lime Dark
 

@@ -104,6 +104,14 @@ export const auraLightSemantic2026: AuraSemanticPalette = {
 
 export const auraLightFamily: AuraVariantFamily = {
   name: 'Aura Light',
+  terminalInks: {
+    green: '#087D5C',
+    brightGreen: '#47802D',
+    yellow: '#92680D',
+    brightYellow: '#946C12',
+    cyan: '#137B79',
+    brightCyan: '#027D83',
+  },
   slug: 'aura-light-2026',
   accent: auraLightColors.purple,
   accentBright: auraLightColors.purpleStrong,

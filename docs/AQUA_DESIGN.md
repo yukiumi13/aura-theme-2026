@@ -63,7 +63,7 @@ Dark uses cyan icons on the dark rail and a restrained cyan-tinted active
 surface `#13282D`. The top activity bar follows the same rule. Editor tabs
 and action labels keep their existing white/light or ink/dark treatment.
 
-The green-white summer prototype is a separate [Lime pair](LIME_DESIGN.md),
+The green-accented summer prototype is a separate [Lime pair](LIME_DESIGN.md),
 with its own selections and mint navigation. The sections below document the
 earlier Aqua design and the reasoning retained by the current version.
 
@@ -110,8 +110,8 @@ The VS Code extension offers **Aura Aqua Light** and **Aura Aqua Dark**, with sh
 | Function calls / properties | Orchid `#A36CAF` / rose `#AD6B91` | Aura lavender `#D49DFF` / pink `#F694FF` |
 | Numbers | Muted amber `#9C7954` | Aura amber `#FFCA85` |
 | Strings / success | Readable Aura mint ink | Original Aura mint |
-| Canvas | Sampled cold paper `#F8FCFE` | Aura Dark ink `#09080D` |
-| Sidebar | Designed `#F5F9FB` | Aura Dark sidebar `#0A090F` |
+| Canvas | Neutral reading surface `#FBFBFB` | Aura Dark ink `#09080D` |
+| Sidebar | Designed `#F5F6F7` | Aura Dark sidebar `#0A090F` |
 | Ordinary hover | Neutral surface and foreground | Neutral surface and foreground |
 
 Only the aqua anchor and cold-paper background are direct reference samples. Aqua Light's supporting colors and both appearances' aqua selection tints are design choices. Aqua Dark's base and syntax come from the existing Aura Dark source palette. White on vivid aqua is reserved for active light UI elements; Aqua Dark uses its near-black ink for the same controls.

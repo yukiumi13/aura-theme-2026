@@ -108,6 +108,7 @@ it.each(themes)(
 
 it('resolves late chrome overrides and RGBA on the receiving surface', () => {
   const palette = createAquaPalette('light')
+  palette.base.background = '#F8FCFE'
   palette.ui.chrome.activeTabBackground = '#12DADD80'
   palette.ui.focusBorder = '#12DADD80'
   palette.ui.linkRole.foreground = '#123456'

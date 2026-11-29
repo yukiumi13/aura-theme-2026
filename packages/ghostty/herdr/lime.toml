@@ -9,7 +9,7 @@ light_name = "terminal"
 dark_name = "terminal"
 
 [theme.custom.light]
-active_row_bg = "#EFF5F1"
+active_row_bg = "#EFF3F1"
 selection_bg = "#E8F5D6"
 surface1 = "#EDF5EA"
 

@@ -37,13 +37,13 @@ export const auraAquaColors = {
     },
   },
   light: {
-    paper: '#F8FCFE',
-    chrome: '#F5F9FB',
-    surface: '#F0F5F8',
-    line: '#F0FAFB',
+    paper: '#FBFBFB',
+    chrome: '#F5F6F7',
+    surface: '#F0F2F4',
+    line: '#F1F3F4',
     hover: '#ECF1F5',
     activityHover: '#E8F4F5',
-    tabs: '#EFF5F8',
+    tabs: '#F1F3F4',
     border: '#E1E9ED',
     borderStrong: '#BDCFD8',
     titleBorder: '#E1E9ED',
@@ -154,6 +154,14 @@ export const auraAquaDarkSemantic: AuraSemanticPalette = {
 
 export const auraAquaLightFamily: AuraVariantFamily = {
   name: 'Aura Aqua Light',
+  terminalInks: {
+    green: '#1A916F',
+    brightGreen: '#509239',
+    yellow: '#9F7D31',
+    brightYellow: '#AA8535',
+    cyan: '#188D95',
+    brightCyan: '#278F9D',
+  },
   slug: 'aura-aqua-light-2026',
   accent: syntax.light.blue,
   accentBright: syntax.light.blueStrong,

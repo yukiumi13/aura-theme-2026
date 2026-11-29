@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "themes": [
     {
       "id": "Aura 2026 Dark",
@@ -14,7 +14,7 @@
       "id": "Aura Light 2026",
       "label": "Aura Light",
       "path": "./themes/aura-light-2026-color-theme.json",
-      "sha256": "b34cd9d3d2058b4683fe19f71dda4b55f5f3dcedc66ac61443507a3a854a3320",
+      "sha256": "df8d87aa90f289557c6eee06f83f3d6fecd6f6af309cee7f65146bcd63fe7490",
       "ui": 500,
       "textMate": 48,
       "semantic": 30
@@ -23,7 +23,7 @@
       "id": "Aura Aqua Light 2026",
       "label": "Aura Aqua Light",
       "path": "./themes/aura-aqua-light-2026-color-theme.json",
-      "sha256": "d382c62eb0feca44eda905ba4209771cdc14e0a90a06679ed2ab199b573863d1",
+      "sha256": "b6f8546b8f56910ee0b40e50b03e9eb8b6d8c7799020ca0d29e4994eaa771153",
       "ui": 500,
       "textMate": 48,
       "semantic": 30
@@ -41,7 +41,7 @@
       "id": "Aura Aqua Lime Light",
       "label": "Aura Aqua Lime Light",
       "path": "./themes/aura-aqua-lime-light-color-theme.json",
-      "sha256": "2e17fccb67698ac4e875f24298b155b19fa31b478113d54ef8a82edb608a1cd7",
+      "sha256": "559c6f23fce1fbacb7ffa9175d76dd546f38241634f4e0ac44266a1c0b250a6b",
       "ui": 500,
       "textMate": 48,
       "semantic": 30
@@ -50,7 +50,7 @@
       "id": "Aura Lime Light",
       "label": "Aura Lime Light",
       "path": "./themes/aura-lime-light-color-theme.json",
-      "sha256": "b0c8f9536de3c0968794fc1950be00d9f6912b2e0c2befe706096daf1f5a47c3",
+      "sha256": "501e7668e51b8e4953134dc7bf05fb6eadae3d8e555a1fa6868d1b5d564f4106",
       "ui": 500,
       "textMate": 48,
       "semantic": 30
@@ -68,7 +68,7 @@
       "id": "Aura 2026 Azure Light",
       "label": "Aura Azure Light",
       "path": "./themes/aura-azure-light-2026-color-theme.json",
-      "sha256": "e6ad45e70e5e3f521b8c99f590ebcc291eef3fe7d8dcd43ff3b3d6b45960e21f",
+      "sha256": "04d654d1542c0bd956a26064be005dbfc776bef98a09a1d5e70251f01b2d173a",
       "ui": 500,
       "textMate": 48,
       "semantic": 30
@@ -84,7 +84,7 @@
     }
   ],
   "effects": {
-    "version": "1.0.0",
+    "version": "1.0.1",
     "stylesheet": "./extension/aqua-gradients.css",
     "sha256": "5662bcd04ec2983c7bc1d1f3fe962db54acdb8c5b2fa0c688b256583fb6004fd",
     "themes": [

@@ -10,7 +10,9 @@ export function createEditorSurface(palette: AuraPalette) {
   const tint = (color: string, alpha: string) =>
     withAlpha(stripAlpha(color), alpha)
   return {
-    activeTab: tint(ui.action.background, light ? '16' : '20'),
+    activeTab:
+      ui.chrome.activeTabBackgroundWithGlobalText ??
+      tint(ui.action.background, light ? '16' : '20'),
     control: base.surface,
     hover: ui.surfaceRole.hover,
     pressed: ui.selectionRole.listFocus,

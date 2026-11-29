@@ -1,9 +1,10 @@
 import { createAquaPalette } from './create-aqua-roles'
 import { createAuraSyntax } from './create-aura-syntax'
 import { AuraPalette } from './types'
-import { auraAquaSyntaxAccents } from '../source/aqua'
+import { auraAquaLightFamily, auraAquaSyntaxAccents } from '../source/aqua'
 import {
   aquaLimeFrameBorder,
+  aquaLimeTerminalInks,
   aquaLimeInactiveSelection,
   aquaLimeLightBase as base,
   aquaLimeLightInput,
@@ -13,6 +14,7 @@ import {
 export function createAquaLimePalette(): AuraPalette {
   const aqua = createAquaPalette('light', {
     base,
+    family: { ...auraAquaLightFamily, terminalInks: aquaLimeTerminalInks },
     tabs: base.appBackground,
     titleBorder: aquaLimeFrameBorder,
     inactiveSelection: aquaLimeInactiveSelection,
@@ -30,7 +32,6 @@ export function createAquaLimePalette(): AuraPalette {
     ...aqua,
     name: 'Aura Aqua Lime Light',
     slug: 'aura-aqua-lime-light',
-    terminal: { ...aqua.terminal, background: base.background },
     ui: {
       ...aqua.ui,
       chrome: {
@@ -38,6 +39,7 @@ export function createAquaLimePalette(): AuraPalette {
         inactiveBackground: base.appBackground,
         border: aquaLimeFrameBorder,
         activeTabBackground: base.background,
+        activeTabBackgroundWithGlobalText: base.background,
         activeTabForeground: base.foregroundStrong,
       },
       surfaceRole: { ...aqua.ui.surfaceRole, input: aquaLimeLightInput },

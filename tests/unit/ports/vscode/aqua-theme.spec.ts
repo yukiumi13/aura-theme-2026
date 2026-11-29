@@ -64,13 +64,13 @@ it.each([aquaVariants[1], limeVariants[1]])(
   }
 )
 
-it('keeps Aqua cold paper separate from Lime green-white surfaces', () => {
+it('shares neutral reading paper while retaining family chrome and selected rows', () => {
   const aqua = render(withTerminalAuraAnsi(aquaVariants[0])).colors
   const lime = render(withTerminalAuraAnsi(limeVariants[0])).colors
-  expect(aqua['editor.background']).toBe('#F8FCFE')
-  expect(aqua['sideBar.background']).toBe('#F5F9FB')
-  expect(lime['editor.background']).toBe('#FBFDFB')
-  expect(lime['sideBar.background']).toBe('#F5F9F3')
+  expect(aqua['editor.background']).toBe('#FBFBFB')
+  expect(aqua['sideBar.background']).toBe('#F5F6F7')
+  expect(lime['editor.background']).toBe('#FBFBFB')
+  expect(lime['sideBar.background']).toBe('#F6F6F6')
   expect(lime['list.inactiveSelectionBackground']).not.toBe(
     aqua['list.inactiveSelectionBackground']
   )

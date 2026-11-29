@@ -25,6 +25,7 @@ export function createAuraPalette(
   semanticOverride?: AuraSemanticPalette
 ): AuraPalette {
   const isLight = appearance === 'light'
+  const inks = family.terminalInks
   const base = baseOverride ?? (isLight ? auraLightBase2026 : auraBase2026)
   const semantic =
     semanticOverride ?? (isLight ? auraLightSemantic2026 : auraSemantic2026)
@@ -262,19 +263,20 @@ export function createAuraPalette(
       dimMagenta: companionSoft,
       dimCyan: accentSoft,
       dimWhite: base.foregroundMuted,
+      ...inks,
     },
     terminal: {
-      background: base.appBackground,
+      background: isLight ? base.background : base.appBackground,
       foreground: base.foreground,
       foregroundBright: base.foregroundStrong,
       muted: base.foregroundSubtle,
       red: status.error,
       redBright: status.errorBright,
-      yellow: status.warning,
-      yellowBright: status.warningBright,
-      green: brand.mintText,
+      yellow: inks?.yellow ?? status.warning,
+      yellowBright: inks?.brightYellow ?? status.warningBright,
+      green: inks?.green ?? brand.mintText,
       greenDim: status.success,
-      greenBright: brand.lime,
+      greenBright: inks?.brightGreen ?? brand.lime,
       mintBright: brand.mintText,
       purple: accent,
       purpleSoft: accentSoft,
@@ -282,8 +284,8 @@ export function createAuraPalette(
       pink: pinkMuted,
       pinkBright: pink,
       companionSoft,
-      info: brand.teal,
-      infoBright: brand.blue,
+      info: inks?.cyan ?? brand.teal,
+      infoBright: inks?.brightCyan ?? brand.blue,
     },
     syntax: createAuraSyntax(base, semantic, family, appearance),
   }

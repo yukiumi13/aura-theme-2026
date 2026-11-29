@@ -20,11 +20,10 @@ const render = (scheme: Record<string, string>): Theme =>
   )
 const theme = render(aquaLimeLight)
 
-it('separates paper, chrome and input while preserving Aqua actions and ANSI', () => {
+it('separates paper, chrome and input while preserving Aqua actions', () => {
   const aqua = createAquaPalette('light')
   const lime = createAquaLimePalette()
   expect(lime.semantic).toEqual(aqua.semantic)
-  expect(lime.ansi).toEqual(aqua.ansi)
   expect(lime.ui.action).toEqual({
     ...aqua.ui.action,
     secondaryHoverBackground: lime.base.surfaceHover,
@@ -35,6 +34,9 @@ it('separates paper, chrome and input while preserving Aqua actions and ANSI', (
   expect(theme.colors).toMatchObject({
     'editor.background': '#FFFFFF',
     'terminal.background': '#FFFFFF',
+    'terminal.ansiGreen': lime.terminal.green,
+    'terminal.ansiYellow': lime.terminal.yellow,
+    'terminal.ansiCyan': lime.terminal.info,
     'tab.activeBackground': '#FFFFFF',
     'tab.activeForeground': lime.base.foregroundStrong,
     'modernEditorTab.activeHoverActionBackground': '#FFFFFF',

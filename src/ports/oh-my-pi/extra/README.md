@@ -1,6 +1,6 @@
 # Aura Modern for Oh My Pi
 
-Nine light and dark themes compiled from Aura Modern 1.0.0, redesigned for high-density Oh My Pi transcripts so shell commands, file edits, file writes, user prompts, assistant prose, and custom/hook messages separate cleanly at a glance.
+Nine light and dark themes compiled from Aura Modern 1.0.1, redesigned for high-density Oh My Pi transcripts so shell commands, file edits, file writes, user prompts, assistant prose, and custom/hook messages separate cleanly at a glance.
 
 ## Visual hierarchy
 
@@ -15,7 +15,7 @@ Every appearance maps Oh My Pi's 70 TUI tokens onto a 5-tier surface system, 4-w
 ## Install
 
 ```sh
-omp install github:yukiumi13/aura-theme-2026#omp-v1.1.0
+omp install github:yukiumi13/aura-theme-2026#omp-v1.1.1
 ```
 
 Start a new interactive `omp` session, then open **/settings → Appearance → Light Theme** and choose **aura-aqua-lime-light**. Set **Dark Theme** to **aura-aqua-dark** for a matching pair. In an ordinary terminal, set its background to white (`#FFFFFF`) for Aqua Lime Light or `#09080D` for Aura/Aqua/Lime Dark.

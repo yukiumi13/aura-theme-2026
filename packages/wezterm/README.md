@@ -1,7 +1,7 @@
-# Aura Theme 2026 - WezTerm
+# Aura Modern - WezTerm
 
 A maintained Aura Theme 2026 port for WezTerm.
-Version: `v0.5.4`
+Version: `v1.0.1`
 
 
 

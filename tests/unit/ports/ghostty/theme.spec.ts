@@ -108,7 +108,7 @@ it.each(themes)(
   }
 )
 
-it('gives Aqua Lime neutral terminal surfaces with the Aqua ANSI palette', () => {
+it('reserves Aqua Lime summer inks for the green, yellow and cyan ANSI pairs', () => {
   const aqua = decode(
     readFileSync('packages/ghostty/aura-aqua-light.conf', 'utf8')
   )
@@ -119,7 +119,10 @@ it('gives Aqua Lime neutral terminal surfaces with the Aqua ANSI palette', () =>
   expect(lime['unfocused-split-fill']).toBe(lime.background)
   expect(lime['window-titlebar-background']).toBe('#FBFBFB')
   for (let slot = 0; slot < 16; slot++) {
-    expect(lime['palette.' + slot]).toBe(aqua['palette.' + slot])
+    const inheritsAqua = ![2, 3, 6, 10, 11, 14].includes(slot)
+    expect(lime['palette.' + slot] === aqua['palette.' + slot]).toBe(
+      inheritsAqua
+    )
   }
   expect(schemes.aquaLimeLight.syntaxString).not.toBe(
     schemes.aquaLight.syntaxString
@@ -128,6 +131,7 @@ it('gives Aqua Lime neutral terminal surfaces with the Aqua ANSI palette', () =>
 
 it('propagates late family overrides through roles and composites RGBA instead of truncating alpha', () => {
   const palette = createAquaPalette('light')
+  palette.base.background = '#F8FCFE'
   palette.ui.action.background = '#00FED7'
   palette.ui.selectionRole.editor = '#12DADD80'
   const config = decode(

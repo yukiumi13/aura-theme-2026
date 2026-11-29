@@ -105,6 +105,16 @@ export function azureSource(appearance: AuraAppearance): {
     },
   }
   const family: AuraVariantFamily = {
+    ...(light && {
+      terminalInks: {
+        green: '#107C41',
+        brightGreen: '#258835',
+        yellow: '#986F0B',
+        brightYellow: '#A67A0D',
+        cyan: '#008089',
+        brightCyan: '#0D8891',
+      },
+    }),
     name: `Aura Azure ${light ? 'Light' : 'Dark'}`,
     slug: light ? 'aura-azure-light-2026' : 'aura-azure-2026',
     accent: light ? fluentBlue[80] : fluentBlue[110],

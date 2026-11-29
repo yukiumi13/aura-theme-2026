@@ -39,7 +39,7 @@ The editor-surface resolver runs after Aqua/Lime/Azure overrides. It owns generi
 | Editor overlays | Layered diff, search, occurrence, debugger, guides and code lens roles |
 | Terminal | Shared 24 ANSI slots plus dedicated terminal surfaces and foregrounds |
 
-Aqua retains cold-white surfaces, cyan emphasis, and mint mode accents. Lime retains green-white surfaces with mint emphasis. Azure uses Fluent blue and gray. Aqua Lime Light preserves the previously selected soft summer syntax (including pale cyan types, mint strings and yellow numbers); see `reviews/2026-09-20-aqua-lime-review.md`.
+Aqua uses neutral near-white paper, cool-gray chrome, cyan emphasis, and mint mode accents. Lime Light uses neutral near-white surfaces with mint emphasis. Azure uses Fluent blue and gray. Aqua Lime Light preserves the previously selected soft summer syntax (including pale cyan types, mint strings and yellow numbers); see `reviews/2026-09-20-aqua-lime-review.md`.
 
 ## Complete configurable color contract
 

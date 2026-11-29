@@ -60,7 +60,14 @@ export interface AuraSemanticPalette {
   }
 }
 
+// Family-specific inks for long terminal output and its bright emphasis.
+export type TerminalAccentInks = Pick<
+  AuraAnsiPalette,
+  'green' | 'brightGreen' | 'yellow' | 'brightYellow' | 'cyan' | 'brightCyan'
+>
+
 export interface AuraVariantFamily {
+  terminalInks?: TerminalAccentInks
   name: string
   slug: string
   accent: string
@@ -200,6 +207,8 @@ export interface AuraUiPalette {
     activeBorder: string
     tabStripBackground: string
     activeTabBackground: string
+    /** Explicit surface for hosts that share one foreground across tabs. */
+    activeTabBackgroundWithGlobalText?: string
     activeTabForeground: string
     activeActivityBackground: string
     activeActivityForeground: string

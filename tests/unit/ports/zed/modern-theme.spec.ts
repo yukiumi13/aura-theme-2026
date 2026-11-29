@@ -77,6 +77,14 @@ for (const theme of modernThemes(schemes)) {
           ).toBeGreaterThanOrEqual(3)
         }
       }
+      if (theme.appearance === 'light') {
+        expect(s['terminal.background']).toBe(
+          theme.scheme.terminalSurfaceBackground
+        )
+        expect(s['terminal.ansi.background']).toBe(s['terminal.background'])
+      }
+      if (theme.name === 'Aura Aqua Lime Light')
+        expect(s['tab.active_background']).toBe(s['editor.background'])
       expect(s['border.transparent'].slice(7)).toBe('00')
       expect(s['text.disabled']).not.toBe(s.text)
       expect(s['border.focused']).not.toBe(s['border.transparent'])
@@ -87,7 +95,15 @@ for (const theme of modernThemes(schemes)) {
         theme.scheme.syntaxFunctionDeclaration
       )
       expect(s.syntax['diff.plus'].color).toBe(theme.scheme.uiStatusSuccess)
-      expect(s['terminal.ansi.blue']).toBe(theme.scheme.ansiBlue)
+      expect(s).toMatchObject({
+        'terminal.ansi.blue': theme.scheme.ansiBlue,
+        'terminal.ansi.green': theme.scheme.ansiGreen,
+        'terminal.ansi.yellow': theme.scheme.ansiYellow,
+        'terminal.ansi.cyan': theme.scheme.ansiCyan,
+        'terminal.ansi.bright_green': theme.scheme.ansiBrightGreen,
+        'terminal.ansi.bright_yellow': theme.scheme.ansiBrightYellow,
+        'terminal.ansi.bright_cyan': theme.scheme.ansiBrightCyan,
+      })
       const editor = rgb(s['editor.background'])
       for (const bg of [
         editor,
