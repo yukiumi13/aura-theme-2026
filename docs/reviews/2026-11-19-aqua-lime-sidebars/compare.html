@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aqua Lime Light · 侧栏对照</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0 auto; max-width: 1440px; padding: 12px; font: 16px/1.5 system-ui, sans-serif; background: white; color: #31363b }
+  fieldset { border: 0; padding: 0; margin: 0 }
+  legend { padding: 0; margin-bottom: .4rem; font-weight: 600 }
+  label { display: inline-block; margin: 0 1rem .6rem 0 }
+  img { width: 100%; height: auto; display: none }
+  #previous:checked ~ .previous, #current:checked ~ .current { display: block }
+</style>
+<fieldset><legend>Aqua Lime Light · 真实 VS Code 对照</legend>
+<input type="radio" id="previous" name="edition"><label for="previous">上一版 · 0.9.9</label>
+<input type="radio" id="current" name="edition" checked><label for="current">新版 · 0.9.10</label>
+<img class="previous" src="before.png" alt="上一版的文件树和右侧空面板使用相同的浅灰色。">
+<img class="current" src="after.png" alt="新版的两侧面板接近白色，顶部和标签栏保留一层浅灰。">
+</fieldset></html>

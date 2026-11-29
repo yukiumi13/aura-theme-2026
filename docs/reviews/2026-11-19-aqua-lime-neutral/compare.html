@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aqua Lime Light · 侧栏对照</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0 auto; max-width: 1440px; padding: 12px; font: 16px/1.5 system-ui, sans-serif; background: white; color: #31363b }
+  fieldset { border: 0; padding: 0; margin: 0 }
+  legend { padding: 0; margin-bottom: .4rem; font-weight: 600 }
+  label { display: inline-block; margin: 0 1rem .6rem 0 }
+  img { width: 100%; height: auto; display: none }
+  #previous:checked ~ .previous, #f8:checked ~ .f8, #f9:checked ~ .f9, #fa:checked ~ .fa, #current:checked ~ .current { display: block }
+</style>
+<fieldset><legend>Aqua Lime Light · 同一窗口的浅灰对照</legend>
+<input type="radio" id="current" name="edition" checked><label for="current">0.9.11 · #FBFBFB</label>
+<input type="radio" id="fa" name="edition"><label for="fa">试色 · #FAFAFA</label>
+<input type="radio" id="f9" name="edition"><label for="f9">试色 · #F9F9F9</label>
+<input type="radio" id="f8" name="edition"><label for="f8">试色 · #F8F8F8</label>
+<input type="radio" id="previous" name="edition"><label for="previous">上一版 · 0.9.10</label>
+<img class="current" src="after.png" alt="真实 VS Code 截图，0.9.11 · #FBFBFB。">
+<img class="fa" src="fa.png" alt="真实 VS Code 截图，试色 · #FAFAFA。">
+<img class="f9" src="f9.png" alt="真实 VS Code 截图，试色 · #F9F9F9。">
+<img class="f8" src="f8.png" alt="真实 VS Code 截图，试色 · #F8F8F8。">
+<img class="previous" src="before.png" alt="真实 VS Code 截图，上一版 · 0.9.10。">
+</fieldset></html>
